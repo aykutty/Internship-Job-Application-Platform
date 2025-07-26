@@ -10,16 +10,19 @@ Kullanıcılar başvuru ekranından bilgilerini doldurarak formu iletirler
 
 ## Özellikler
 [x] Staj ve iş başvuru formları
+
 [x] PDF'e dönüştürülmüş başvuru formlarının admin'e e-posta ile iletilmesi
+
 [x] Çok adımlı form desteği
+
 [X] Recaptcha Entegrasyonu
 
 ## Gereksinimler
-Node.js (önerilen: >= 16.x)
-Angular (önerilen: >= 15.x)
-PostgreSQL
-SMTP destekli bir e-posta servisi
-Recaptcha Site Key
+- Node.js (önerilen: >= 16.x)
+- Angular (önerilen: >= 15.x)
+- PostgreSQL
+- SMTP destekli bir e-posta servisi
+- Recaptcha Site Key
 
 ## Kurulum
 
