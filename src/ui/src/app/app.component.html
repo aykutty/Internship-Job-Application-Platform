@@ -1,0 +1,459 @@
+<style>
+  :host {
+      --bright-blue: oklch(51.01% 0.274 263.83);
+      --electric-violet: oklch(53.18% 0.28 296.97);
+      --french-violet: oklch(47.66% 0.246 305.88);
+      --vivid-pink: oklch(69.02% 0.277 332.77);
+      --hot-red: oklch(61.42% 0.238 15.34);
+      --orange-red: oklch(63.32% 0.24 31.68);
+      --gray-900: oklch(19.37% 0.006 300.98);
+      --gray-700: oklch(36.98% 0.014 302.71);
+      --gray-400: oklch(70.9% 0.015 304.04);
+      --pill-accent: var(--bright-blue);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+        "Segoe UI Symbol";
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .page-layout {
+      display: flex;
+      flex-direction: column;
+      max-width: 700px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .header img {
+      margin-bottom: 1rem;
+    }
+    .form-container {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .form-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .form-section {
+      background: white;
+      border: 1px solid var(--gray-400);
+      border-radius: 0.5rem;
+      padding: 1.5rem;
+      height: fit-content;
+    }
+    .form-section h2 {
+      color: var(--bright-blue);
+      margin-bottom: 1.5rem;
+      font-size: 1.3rem;
+      border-bottom: 2px solid var(--gray-400);
+      padding-bottom: 0.5rem;
+    }
+    .form-row {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .form-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gray-900);
+    }
+    input, select, textarea {
+      padding: 0.7rem;
+      border: 1px solid var(--gray-400);
+      border-radius: 0.3rem;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--bright-blue);
+      box-shadow: 0 0 0 2px rgba(var(--bright-blue), 0.1);
+    }
+    .file-input {
+      border: 1px dashed var(--gray-400);
+      padding: 1rem;
+      border-radius: 0.3rem;
+      text-align: center;
+      cursor: pointer;
+    }
+    .file-input:hover {
+      border-color: var(--bright-blue);
+      background: rgba(var(--bright-blue), 0.05);
+    }
+    .button-container {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    button {
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    button[type="submit"] {
+      background: var(--bright-blue);
+      color: white;
+      border: none;
+    }
+    button[type="button"] {
+      background: var(--bright-blue);
+      color: white;
+      border: 1px solid var(--bright-blue);
+    }
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .selection-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      width: 100%;
+    }
+    .selection-screen img {
+      margin-bottom: 2rem;
+    }
+    .selection-screen h1 {
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      color: var(--gray-900);
+    }
+    .selection-screen p {
+      margin-bottom: 2rem;
+      color: var(--gray-700);
+    }
+    .button-container {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+    .right-image {
+      max-width: 90%;
+      height: auto;
+    }
+    .hidden {
+      display: none;
+    }
+    .required-field::after {
+      content: "*";
+      color: red;
+      margin-left: 4px;
+    }
+    .file-input-wrapper {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+    .file-input {
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .remove-file-btn {
+      position: absolute;
+      top: 23px;
+      right: 8px;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      z-index: 2;
+      line-height: 1;
+    }
+</style>
+
+<main class="main">
+  <div class="selection-screen" *ngIf="!selectedForm">
+    <img src="assets/logo.png" alt="Alpata Teknoloji Logo" width="200" />
+    <h1>Doldurmak istediğiniz Formu seçiniz</h1>
+    <div class="button-container">
+      <button (click)="selectForm('staj')">Staj Başvuru Formu</button>
+      <button (click)="selectForm('is')">İş Başvuru Formu</button>
+    </div>
+  </div>
+
+  <div class="page-layout" *ngIf="selectedForm === 'staj'">
+    <div class="header">
+      <img src="assets/logo.png" alt="Alpata Teknoloji Logo" width="150" />
+      <h1>Staj Başvuru Formu</h1>
+    </div>
+    <form (ngSubmit)="onSubmit()">
+      <div *ngIf="currentStep === 1">
+        <div class="form-section">
+          <h2>Kişisel Bilgiler</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ad" class="required-field">Ad</label>
+              <input id="ad" type="text" name="ad" [(ngModel)]="formData.ad" (ngModelChange)="onFormChange()" placeholder="Adınızı giriniz" required />
+            </div>
+            <div class="form-group">
+              <label for="soyad" class="required-field">Soyad</label>
+              <input id="soyad" type="text" name="soyad" [(ngModel)]="formData.soyad" (ngModelChange)="onFormChange()" placeholder="Soyadınızı giriniz" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email" class="required-field">E-posta</label>
+              <input id="email" type="email" name="email" [(ngModel)]="formData.email" (ngModelChange)="onFormChange()" placeholder="Email bilgileriniz" required />
+            </div>
+            <div class="form-group">
+              <label for="telefon" class="required-field">Telefon</label>
+              <input id="telefon" type="number" name="telefon" [(ngModel)]="formData.telefon" (ngModelChange)="onFormChange()" placeholder="Telefon bilgileriniz" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="adres" class="required-field">İkametgâh Adresi</label>
+            <textarea id="adres" name="adres" [(ngModel)]="formData.adres" (ngModelChange)="onFormChange()" placeholder="İkametgâh adresinizi yazınız" rows="3" required></textarea>
+          </div>
+        </div>
+        <div class="button-container">
+          <button type="button" (click)="goBack()">Geri</button>
+          <button type="button" (click)="nextStep()">İleri</button>
+        </div>
+      </div>
+      <div *ngIf="currentStep === 2">
+        <div class="form-section">
+          <h2>Staj Tercihleri</h2>
+          <div class="form-group">
+            <label for="departman" class="required-field">Staj Yapmak İstediğiniz Departman</label>
+            <select id="departman" name="departman" [(ngModel)]="formData.departman" (ngModelChange)="onFormChange()" required>
+              <option value="">Seçiniz</option>
+              <option *ngFor="let d of departmanlar" [value]="d.value">{{ d.label }}</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="stajBaslangic" class="required-field">Başlangıç Tarihi</label>
+              <input id="stajBaslangic" type="date" name="stajBaslangic" [(ngModel)]="formData.stajBaslangic" (ngModelChange)="onFormChange()" required />
+            </div>
+            <div class="form-group">
+              <label for="stajBitis" class="required-field">Bitiş Tarihi</label>
+              <input id="stajBitis" type="date" name="stajBitis" [(ngModel)]="formData.stajBitis" (ngModelChange)="onFormChange()" required />
+            </div>
+            <div class="form-group">
+              <label for="stajSuresi" class="required-field">Staj Süresi (Gün)</label>
+              <input id="stajSuresi" type="number" name="stajSuresi" min="20" max="120" [(ngModel)]="formData.stajSuresi" (ngModelChange)="onFormChange()" placeholder="30" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="stajTipi" class="required-field">Staj Tipi</label>
+            <select id="stajTipi" name="stajTipi" [(ngModel)]="formData.stajTipi" (ngModelChange)="onFormChange()" required>
+              <option value="">Seçiniz</option>
+              <option *ngFor="let t of stajTipleri" [value]="t.value">{{ t.label }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="button-container">
+          <button type="button" (click)="prevStep()">Geri</button>
+          <button type="button" (click)="nextStep()">İleri</button>
+        </div>
+      </div>
+      <div *ngIf="currentStep === 3">
+        <div class="form-section">
+          <h2>Eğitim Bilgileri</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="okul" class="required-field">Üniversite</label>
+              <input id="okul" type="text" name="okul" [(ngModel)]="formData.okul" (ngModelChange)="onFormChange()" placeholder="Üniversite adı" required />
+            </div>
+            <div class="form-group">
+              <label for="bolum" class="required-field">Bölüm</label>
+              <input id="bolum" type="text" name="bolum" [(ngModel)]="formData.bolum" (ngModelChange)="onFormChange()" placeholder="Bölümünüz" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sinif" class="required-field">Sınıf</label>
+              <select id="sinif" name="sinif" [(ngModel)]="formData.sinif" (ngModelChange)="onFormChange()" required>
+                <option value="">Seçiniz</option>
+                <option value="1">1. Sınıf</option>
+                <option value="2">2. Sınıf</option>
+                <option value="3">3. Sınıf</option>
+                <option value="4">4. Sınıf</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="gpa">Not Ortalaması (GPA)</label>
+              <input id="gpa" type="number" name="gpa" [(ngModel)]="formData.gpa" (ngModelChange)="onFormChange()" step="0.01" min="0" max="4" placeholder="0.00" />
+            </div>
+          </div>
+        </div>
+        <div class="button-container">
+          <button type="button" (click)="prevStep()">Geri</button>
+          <button type="button" (click)="nextStep()">İleri</button>
+        </div>
+      </div>
+      <div *ngIf="currentStep === 4">
+        <div class="form-section">
+          <h2>Belgeler</h2>
+          <div class="file-input-wrapper">
+            <input id="cv" type="file" name="cv" class="file-input" accept=".pdf,.doc,.docx" (change)="onFileChange($event, 'cv')" #cvInput />
+            <button type="button" class="remove-file-btn" (click)="removeFile(cvInput)">X</button>
+          </div>
+          <div class="file-input-wrapper">
+            <input id="digerBelgeler" type="file" name="digerBelgeler" class="file-input" accept=".pdf" (change)="onFileChange($event, 'digerBelgeler')" #digerBelgelerInput />
+            <button type="button" class="remove-file-btn" (click)="removeFile(digerBelgelerInput)">X</button>
+          </div>
+        </div>
+        <div id="recaptcha-staj" class="g-recaptcha" data-sitekey="6Lceho0rAAAAANAD1855tF8AnXKAcGLqgVSl4A-B"></div>
+        <div class="button-container">
+          <button type="button" (click)="prevStep()">Geri</button>
+          <button type="submit">Gönder</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="page-layout" *ngIf="selectedForm === 'is'">
+    <div class="header">
+      <img src="assets/logo.png" alt="Alpata Teknoloji Logo" width="150" />
+      <h1>İş Başvuru Formu</h1>
+    </div>
+    <form *ngIf="selectedForm === 'is'" (ngSubmit)="onIsFormSubmit()">
+      <div *ngIf="currentStep === 1">
+        <div class="form-section">
+          <h2>Kişisel Bilgiler</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ad" class="required-field">Ad</label>
+              <input id="ad" type="text" name="ad" [(ngModel)]="formData.ad" (ngModelChange)="onFormChange()" placeholder="Adınızı giriniz" required />
+            </div>
+            <div class="form-group">
+              <label for="soyad" class="required-field">Soyad</label>
+              <input id="soyad" type="text" name="soyad" [(ngModel)]="formData.soyad" (ngModelChange)="onFormChange()" placeholder="Soyadınızı giriniz" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email" class="required-field">E-posta</label>
+              <input id="email" type="email" name="email" [(ngModel)]="formData.email" (ngModelChange)="onFormChange()" placeholder="Email bilgileriniz" required />
+            </div>
+            <div class="form-group">
+              <label for="telefon" class="required-field">Telefon</label>
+              <input id="telefon" type="number" name="telefon" [(ngModel)]="formData.telefon" (ngModelChange)="onFormChange()" placeholder="Telefon bilgileriniz" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="adres" class="required-field">İkametgâh Adresi</label>
+            <textarea id="adres" name="adres" [(ngModel)]="formData.adres" (ngModelChange)="onFormChange()" placeholder="İkametgâh adresinizi yazınız" rows="3" required></textarea>
+          </div>
+        </div>
+        <div class="button-container">
+          <button type="button" (click)="goBack()">Geri</button>
+          <button type="button" (click)="nextStep()">İleri</button>
+        </div>
+      </div>
+      <div *ngIf="currentStep === 2">
+        <div class="form-section">
+          <h2>İş Başvuru Tercihleri</h2>
+          <div class="form-group">
+            <label for="pozisyon" class="required-field">Başvurulan Pozisyon</label>
+            <select id="pozisyon" name="pozisyon" [(ngModel)]="isFormData.pozisyon" (ngModelChange)="onIsFormChange()" required>
+              <option value="">Seçiniz</option>
+              <option *ngFor="let p of pozisyonlar" [value]="p.value">{{ p.label }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="calismaSekli" class="required-field">Çalışma Şekli</label>
+            <select id="calismaSekli" name="calismaSekli" [(ngModel)]="isFormData.calismaSekli" (ngModelChange)="onIsFormChange()" required>
+              <option value="">Seçiniz</option>
+              <option value="tamzamanli">Tam Zamanlı</option>
+              <option value="yarizamanli">Yarı Zamanlı</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="ekstraNot">Ekstra</label>
+            <textarea id="ekstraNot" name="ekstraNot" [(ngModel)]="isFormData.ekstraNot" (ngModelChange)="onIsFormChange()" placeholder="Adayın özel bir isteği veya açıklaması varsa buraya yazınız"></textarea>
+          </div>
+        </div>
+        <div class="button-container">
+          <button type="button" (click)="prevStep()">Geri</button>
+          <button type="button" (click)="nextStep()">İleri</button>
+        </div>
+      </div>
+      <div *ngIf="currentStep === 3">
+        <div class="form-section">
+          <h2>Referans Bilgileri</h2>
+          <div class="form-group">
+            <label for="referansAd">Referans Adı Soyadı:</label>
+            <input type="text" name="referansAd" id="referansAd" [(ngModel)]="isFormData.referansAd" (ngModelChange)="onIsFormChange()" placeholder="Referans kişinin adı ve soyadı"/>
+          </div>
+          <div class="form-group">
+            <label for="referansPozisyon">Pozisyonu:</label>
+            <input type="text" name="referansPozisyon" id="referansPozisyon" [(ngModel)]="isFormData.referansPozisyon" (ngModelChange)="onIsFormChange()" placeholder="Referans kişinin pozisyonu"/>
+          </div>
+          <div class="form-group">
+            <label for="referansKurum">Kurumu:</label>
+            <input type="text" name="referansKurum" id="referansKurum" [(ngModel)]="isFormData.referansKurum" (ngModelChange)="onIsFormChange()" placeholder="Referans kişinin çalıştığı kurum"/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="referansTelefon">Telefon:</label>
+              <input type="number" name="referansTelefon" id="referansTelefon" [(ngModel)]="isFormData.referansTelefon" (ngModelChange)="onIsFormChange()" placeholder="Referans telefon numarası"/>
+            </div>
+            <div class="form-group">
+              <label for="referansEmail">E-posta:</label>
+              <input type="email" name="referansEmail" id="referansEmail" [(ngModel)]="isFormData.referansEmail" (ngModelChange)="onIsFormChange()" placeholder="Referans e-posta adresi"/>
+            </div>
+          </div>
+        </div>
+        <div class="button-container">
+          <button type="button" (click)="prevStep()">Geri</button>
+          <button type="button" (click)="nextStep()">İleri</button>
+        </div>
+      </div>  
+      <div *ngIf="currentStep === 4">
+        <div class="form-section">
+          <h2>Belgeler</h2>
+          <div class="file-input-wrapper">
+            <input id="ozgecmis" type="file" name="ozgecmis" class="file-input" accept=".pdf,.doc,.docx" (change)="onFileChange($event, 'ozgecmis')" #ozgecmisInput />
+            <button type="button" class="remove-file-btn" (click)="removeFile(ozgecmisInput)">X</button>
+          </div>
+          <div class="file-input-wrapper">
+            <input id="digerBelgeler" type="file" name="digerBelgeler" class="file-input" accept=".pdf" (change)="onFileChange($event, 'digerBelgeler')" #digerBelgelerInput />
+            <button type="button" class="remove-file-btn" (click)="removeFile(digerBelgelerInput)">X</button>
+          </div>
+        </div>
+        <div id="recaptcha-is" class="g-recaptcha" data-sitekey="6Lceho0rAAAAANAD1855tF8AnXKAcGLqgVSl4A-B"></div>
+        <div class="button-container">
+          <button type="button" (click)="prevStep()">Geri</button>
+          <button type="submit">Gönder</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</main>
+<router-outlet />
