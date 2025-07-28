@@ -1,10 +1,10 @@
 using api.Models;
 
-namespace api.Mappers;
+namespace api.Utils.Mappers.Internship;
 
 public class InternshipFileMapper
 {
-    public static List<InternshipApplicationFile> toFileEntity(List<IFormFile> files, List<string> savedPaths)
+    public static List<InternshipApplicationFile> ToFileEntity(List<IFormFile> files, List<string> savedPaths)
     {
         if (files.Count != savedPaths.Count)
             throw new InvalidOperationException("Number of files dont match with the number of paths.");

@@ -1,7 +1,7 @@
 using api.DTOs;
 using api.Enums;
-using api.Mappers;
 using api.Repository;
+using api.Utils.Mappers.Internship;
 
 namespace api.Services.Impl;
 
@@ -42,7 +42,7 @@ public class InternshipApplicationService : IInternshipApplicationService
             if (dto.Files != null && dto.Files.Any())
             {
                 var savedPaths = await _fileStorageService.SaveFilesAsync(dto.Files, ApplicationType.Internship);
-                var fileEntities = InternshipFileMapper.toFileEntity(dto.Files, savedPaths); 
+                var fileEntities = InternshipFileMapper.ToFileEntity(dto.Files, savedPaths); 
                 form.Files = fileEntities;
                 
             }

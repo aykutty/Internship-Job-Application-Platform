@@ -161,8 +161,15 @@ namespace api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("AppliedPosition")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<string>("Email")
                         .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("ExtraInformation")
                         .HasColumnType("text");
 
                     b.Property<string>("FirstName")
@@ -177,8 +184,27 @@ namespace api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("ReferenceCompany")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ReferenceEmail")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ReferenceFirstAndLastname")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ReferencePhoneNumber")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ReferencePosition")
+                        .HasColumnType("text");
+
                     b.Property<DateTime>("SubmittedAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("WorkingType")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 

@@ -48,9 +48,8 @@ public class InternshipApplicationFormDto
     [Required(ErrorMessage = "Cannot be empty.")]
     public string InternshipType { get; set; } 
     
-    [Required]
     [AllowedExtensions(new[] { ".pdf", ".docx" })]
     [MaxFileSize(25 * 1024 * 1024)]
-    public List<IFormFile> Files { get; set; } = new();
+    public List<IFormFile>? Files { get; set; }
     
 }

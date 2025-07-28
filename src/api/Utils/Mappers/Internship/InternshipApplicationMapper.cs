@@ -1,7 +1,7 @@
 using api.DTOs;
 using api.Models;
 
-namespace api.Mappers;
+namespace api.Utils.Mappers.Internship;
 
 public class InternshipApplicationMapper
 {
