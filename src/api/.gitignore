@@ -1,0 +1,4 @@
+appsettings.json
+ApplicationDbContextFactory.cs
+wwwroot/CandidateFiles/
+.DS_Store
