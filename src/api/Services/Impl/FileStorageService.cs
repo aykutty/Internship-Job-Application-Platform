@@ -5,7 +5,7 @@ namespace api.Services.Impl;
 public class FileStorageService : IFileStorageService
 {
     private readonly string _basePath;
-    private readonly string _baseRelativePath;
+    private readonly string? _baseRelativePath;
 
     public FileStorageService(IConfiguration configuration, IWebHostEnvironment env)
     {
@@ -51,12 +51,12 @@ public class FileStorageService : IFileStorageService
     {
         var savedPaths = new List<string>();
 
-        if (files == null || files.Count == 0)
+        if (files.Count == 0)
             return savedPaths; 
 
         foreach (var file in files)
         {
-            if (file == null || file.Length == 0)
+            if (file.Length == 0)
                 continue; 
 
             var path = await SaveFileAsync(file, type);

@@ -1,10 +1,10 @@
 using api.Models;
 
-namespace api.Mappers;
+namespace api.Utils.Mappers.Job;
 
 public class JobFileMapper
 {
-    public static List<JobApplicationFile> toFileEntity(List<IFormFile> files, List<string> savedPaths, int formId)
+    public static List<JobApplicationFile> ToFileEntity(List<IFormFile> files, List<string> savedPaths)
     {
         if (files.Count != savedPaths.Count)
             throw new InvalidOperationException("Number of files dont match with the number of paths.");
@@ -17,7 +17,6 @@ public class JobFileMapper
             {
                 OriginalFileName = files[i].FileName,
                 FilePath = savedPaths[i],
-                JobApplicationFormId = formId
             });
         }
 
