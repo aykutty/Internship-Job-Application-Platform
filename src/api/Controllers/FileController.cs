@@ -1,3 +1,4 @@
+using api.Enums;
 using api.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,17 +15,31 @@ public class FileController : ControllerBase
         _fileService = fileService;
     }
     
-    [HttpGet("{fileId}")]
-    public async Task<IActionResult> GetFile(int fileId)
+    [HttpGet("internship/{fileId}")]
+    public async Task<IActionResult> GetInternshipFile(int fileId)
+    {
+        return await GetFile(ApplicationType.Internship, fileId);
+    }
+
+    [HttpGet("job/{fileId}")]
+    public async Task<IActionResult> GetJobFile(int fileId)
+    {
+        return await GetFile(ApplicationType.Job, fileId);
+    }
+    
+    private async Task<IActionResult> GetFile(ApplicationType type, int fileId)
     {
         try
         {
-            var (fileBytes, contentType, fileName) = await _fileService.GetFileAsync(fileId);
-            return File(fileBytes, contentType, fileName);
+            var (fileBytes, contentType, fileName) = await _fileService.GetFileAsync(type, fileId);
+            var encodedFileName = Uri.EscapeDataString(fileName);
+            Response.Headers.Add("Content-Disposition", $"inline; filename*=UTF-8''{encodedFileName}");
+            return File(fileBytes, contentType);
         }
         catch (FileNotFoundException)
         {
             return NotFound();
         }
     }
+    
 }

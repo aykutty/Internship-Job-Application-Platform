@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using api.Attributes;
+using api.Utils.Attributes;
 
 namespace api.DTOs;
 
@@ -25,31 +25,39 @@ public class InternshipApplicationFormDto
     [Phone(ErrorMessage = "Invalid phone number format.")]
     public string PhoneNumber { get; set; }
     
-    [Required(ErrorMessage = "Adress is required.")]
+    [Required(ErrorMessage = "Address is required.")]
     public string Adress { get; set; }
     
-    [Required(ErrorMessage = "Cannot be empty.")]
+    [Required(ErrorMessage = "University name is required.")]
     public string UniversityName { get; set; }
-    [Required(ErrorMessage = "Cannot be empty.")]
+    
+    [Required(ErrorMessage = "Department is required.")]
     public string Department { get; set; }
-    [Required(ErrorMessage = "Cannot be empty.")]
+    
+    [Required(ErrorMessage = "GPA is required.")]
+    [Range(0.0, 4.0, ErrorMessage = "GPA must be between 0.0 and 4.0")]
     public double? GPA { get; set; }
-    [Required(ErrorMessage = "Cannot be empty.")]
+    
+    [Required(ErrorMessage = "Grade year is required.")]
     public int? GradeYear { get; set; }
     
-    [Required(ErrorMessage = "Cannot be empty.")]
-    public string InternshipDepartment { get; set; }     
-    [Required(ErrorMessage = "Cannot be empty.")]
-    public DateTime InternshipStartDate { get; set; }     
-    [Required(ErrorMessage = "Cannot be empty.")]
-    public DateTime InternshipEndDate { get; set; }       
-    [Required(ErrorMessage = "Cannot be empty.")]
-    public int InternshipDurationDays { get; set; }      
+    [Required(ErrorMessage = "Internship department is required.")]
+    public string InternshipDepartment { get; set; }
+    
+    [Required(ErrorMessage = "Start date is required.")]
+    public DateTime InternshipStartDate { get; set; }
+    
+    [Required(ErrorMessage = "End date is required.")]
+    public DateTime InternshipEndDate { get; set; }
+    
+    [Required(ErrorMessage = "Duration is required.")]
+    [Range(1, 365, ErrorMessage = "Duration must be between 1 and 365 days")]
+    public int InternshipDurationDays { get; set; }     
     [Required(ErrorMessage = "Cannot be empty.")]
     public string InternshipType { get; set; } 
     
-    [AllowedExtensions(new[] { ".pdf", ".docx" })]
-    [MaxFileSize(25 * 1024 * 1024)]
+    [AllowedExtensions(new[] { ".pdf"})]
+    [MaxFileSize(20 * 1024 * 1024)]
     public List<IFormFile>? Files { get; set; }
     
 }

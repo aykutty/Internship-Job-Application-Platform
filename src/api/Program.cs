@@ -1,3 +1,4 @@
+using System.Globalization;
 using api.Configurations;
 using api.Data;
 using api.Repository;
@@ -37,6 +38,11 @@ builder.Services.Configure<MailOptions>(
 
 // Register repository
 builder.Services.AddScoped<IApplicationFormRepository, ApplicationFormRepository>();
+
+// Culture info for GPA format
+CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("en-US");
+CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("en-US");
+
 
 var app = builder.Build();
 

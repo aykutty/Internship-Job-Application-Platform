@@ -52,7 +52,7 @@ public class InternshipApplicationService : IInternshipApplicationService
             var pdfBytes = _pdfService.GeneratePdf(form);
             
             var pdfFileName = $"Application_{form.Id:D6}.pdf";
-            await _emailService.SendEmailAsync(pdfBytes, pdfFileName);
+            await _emailService.SendEmailAsync(pdfBytes, pdfFileName, ApplicationType.Internship);
         }
         catch (Exception ex)
         {

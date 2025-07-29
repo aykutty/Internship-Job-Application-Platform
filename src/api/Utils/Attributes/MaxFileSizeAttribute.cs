@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace api.Attributes;
+namespace api.Utils.Attributes;
 
 public class MaxFileSizeAttribute : ValidationAttribute
 {
@@ -13,15 +13,30 @@ public class MaxFileSizeAttribute : ValidationAttribute
 
     protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
     {
-        var files = value as IEnumerable<IFormFile>;
-        if (files != null)
+        if (value == null)
+            return ValidationResult.Success;
+
+        var files = new List<IFormFile>();
+        
+        if (value is IFormFile singleFile)
         {
-            foreach (var file in files)
+            files.Add(singleFile);
+        }
+        else if (value is IEnumerable<IFormFile> fileCollection)
+        {
+            files.AddRange(fileCollection);
+        }
+        else
+        {
+            return ValidationResult.Success;
+        }
+
+        foreach (var file in files)
+        {
+            if (file.Length > _maxFileSize)
             {
-                if (file.Length > _maxFileSize)
-                {
-                    return new ValidationResult($"Maximum file size is {_maxFileSize / (1024 * 1024)} MB.");
-                }
+                var maxSizeMb = _maxFileSize / (1024 * 1024);
+                return new ValidationResult($"File size cannot exceed {maxSizeMb} MB.");
             }
         }
 

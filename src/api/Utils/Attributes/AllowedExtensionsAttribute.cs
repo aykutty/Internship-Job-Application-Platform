@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace api.Attributes;
+namespace api.Utils.Attributes;
 
 public class AllowedExtensionsAttribute : ValidationAttribute
 {
@@ -13,16 +13,32 @@ public class AllowedExtensionsAttribute : ValidationAttribute
 
     protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
     {
-        var files = value as IEnumerable<IFormFile>;
-        if (files != null)
+        if (value == null)
+            return ValidationResult.Success;
+        
+        var files = new List<IFormFile>();
+        
+        if (value is IFormFile singleFile)
         {
-            foreach (var file in files)
+            files.Add(singleFile);
+        }
+        else if (value is IEnumerable<IFormFile> fileCollection)
+        {
+            files.AddRange(fileCollection);
+        }
+        else
+        {
+            return ValidationResult.Success;
+        }
+        foreach (var file in files)
+        {
+            if (string.IsNullOrEmpty(file.FileName))
+                continue;
+
+            var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+            if (!_extensions.Contains(extension))
             {
-                var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
-                if (!_extensions.Contains(extension))
-                {
-                    return new ValidationResult($"Only the following file types are allowed: {string.Join(", ", _extensions)}");
-                }
+                return new ValidationResult($"Only the following file types are allowed: {string.Join(", ", _extensions)}");
             }
         }
 

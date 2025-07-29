@@ -19,6 +19,8 @@
 
   <ItemGroup>
     <Folder Include="Utils\" />
+    <Folder Include="wwwroot\CandidateFiles\Internship\2025\7\25\" />
+    <Folder Include="wwwroot\CandidateFiles\Job\2025\7\27\" />
   </ItemGroup>
 
 </Project>

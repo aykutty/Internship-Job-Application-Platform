@@ -1,6 +1,6 @@
 namespace api.Models;
 
-public class InternshipApplicationFile
+public class InternshipApplicationFile 
 {
     public int Id { get; set; }
     public string FilePath { get; set; }

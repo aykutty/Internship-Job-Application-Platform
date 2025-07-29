@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using api.Attributes;
+using api.Utils.Attributes;
 
 namespace api.DTOs;
 
@@ -51,8 +51,8 @@ public class JobApplicationFormDto
     [EmailAddress(ErrorMessage = "Invalid email address.")]
     public string ReferenceEmail { get; set; }
     
-    [AllowedExtensions(new[] { ".pdf", ".docx" })]
-    [MaxFileSize(25 * 1024 * 1024)]
+    [AllowedExtensions(new[] { ".pdf"})]
+    [MaxFileSize(20 * 1024 * 1024)]
     public List<IFormFile>? Files { get; set; } 
 
 }

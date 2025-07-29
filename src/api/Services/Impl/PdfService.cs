@@ -1,3 +1,4 @@
+using api.Enums;
 using api.Models;
 using QuestPDF.Infrastructure;
 using QuestPDF.Fluent;
@@ -61,22 +62,24 @@ public class PdfService : IPdfService
                     col.Item().Text($"Duration: {form.InternshipDurationDays} days");
                     col.Item().Text($"Internship Type: {form.InternshipType}");
 
-                    col.Item().PaddingBottom(1).PaddingTop(20).Text("Documents")
-                        .FontSize(14).SemiBold().FontColor(Colors.Grey.Darken2);
-                    col.Item().PaddingTop(2).LineHorizontal(1).LineColor(Colors.Grey.Lighten1);
-
-                    col.Item().Container().Border(1).BorderColor(Colors.Blue.Medium)
-                        .Background(Colors.Grey.Lighten4).Padding(10).Column(docCol =>
+                    if (form.Files.Any())
                     {
-                        foreach (var file in form.Files)
-                        {
-                            docCol.Item().PaddingTop(1)
-                                .Hyperlink(GetFileUrl(file.Id))
-                                .Text($"{file.OriginalFileName}")
-                                .FontSize(12)
-                                .FontColor(Colors.Blue.Medium);
-                        }
-                    });
+                        col.Item().PaddingBottom(1).PaddingTop(20).Text("Documents")
+                            .FontSize(14).SemiBold().FontColor(Colors.Grey.Darken2);
+                        col.Item().PaddingTop(2).LineHorizontal(1).LineColor(Colors.Grey.Lighten1);
+                        col.Item().Container().Border(1).BorderColor(Colors.Blue.Medium)
+                            .Background(Colors.Grey.Lighten4).Padding(10).Column(docCol =>
+                            {
+                                foreach (var file in form.Files)
+                                {
+                                    docCol.Item().PaddingTop(1)
+                                        .Hyperlink(GetFileUrl(ApplicationType.Internship, file.Id))
+                                        .Text(file.OriginalFileName)
+                                        .FontSize(12)
+                                        .FontColor(Colors.Blue.Medium);
+                                }
+                            });
+                    }
                     col.Item().LineHorizontal(1).LineColor(Colors.Grey.Lighten1);
                     col.Item().AlignCenter().Column(centerCol =>
                     {
@@ -84,12 +87,6 @@ public class PdfService : IPdfService
                         {
                             txt.Span("Application ID: ").SemiBold();
                             txt.Span($"#{form.Id:D6}");
-                        });
-
-                        centerCol.Item().PaddingTop(2).Text(txt =>
-                        {
-                            txt.Span("Generated on: ").SemiBold();
-                            txt.Span(DateTime.Now.ToString("yyyy-MM-dd HH:mm"));
                         });
                     });
                 });
@@ -153,22 +150,25 @@ public class PdfService : IPdfService
                         col.Item().Text($"Phone: {form.ReferencePhoneNumber}");
                     if (!string.IsNullOrWhiteSpace(form.ReferenceEmail))
                         col.Item().Text($"Email: {form.ReferenceEmail}");
-    
-                    col.Item().PaddingBottom(1).PaddingTop(20).Text("Documents")
-                        .FontSize(14).SemiBold().FontColor(Colors.Grey.Darken2);
-                    col.Item().LineHorizontal(1).LineColor(Colors.Grey.Lighten1);
-                    col.Item().Container().Border(1).BorderColor(Colors.Blue.Medium)
-                        .Background(Colors.Grey.Lighten4).Padding(10).Column(docCol =>
+                    
+                    if (form.Files.Any())
                     {
-                        foreach (var file in form.Files)
-                        {
-                            docCol.Item().PaddingTop(1)
-                                .Hyperlink(GetFileUrl(file.Id))
-                                .Text(file.OriginalFileName)
-                                .FontSize(12)
-                                .FontColor(Colors.Blue.Medium);
-                        }
-                    });
+                        col.Item().PaddingBottom(1).PaddingTop(20).Text("Documents")
+                            .FontSize(14).SemiBold().FontColor(Colors.Grey.Darken2);
+                        col.Item().LineHorizontal(1).LineColor(Colors.Grey.Lighten1);
+                        col.Item().Container().Border(1).BorderColor(Colors.Blue.Medium)
+                            .Background(Colors.Grey.Lighten4).Padding(10).Column(docCol =>
+                            {
+                                foreach (var file in form.Files)
+                                {
+                                    docCol.Item().PaddingTop(1)
+                                        .Hyperlink(GetFileUrl(ApplicationType.Job, file.Id))
+                                        .Text(file.OriginalFileName)
+                                        .FontSize(12)
+                                        .FontColor(Colors.Blue.Medium);
+                                }
+                            });
+                    }
     
                     col.Item().LineHorizontal(1).LineColor(Colors.Grey.Lighten1);
                     col.Item().AlignCenter().Column(centerCol =>
@@ -178,12 +178,6 @@ public class PdfService : IPdfService
                             txt.Span("Application ID: ").SemiBold();
                             txt.Span($"#{form.Id:D6}");
                         });
-    
-                        centerCol.Item().PaddingTop(2).Text(txt =>
-                        {
-                            txt.Span("Generated on: ").SemiBold();
-                            txt.Span(DateTime.Now.ToString("yyyy-MM-dd HH:mm"));
-                        });
                     });
                 });
             });
@@ -192,10 +186,10 @@ public class PdfService : IPdfService
         return document.GeneratePdf();
     }
     
-    private string GetFileUrl(int fileId)
+    private string GetFileUrl(ApplicationType type, int fileId)
     {
         var baseUrl = _configuration["App:BaseUrl"];
-        return $"{baseUrl}/api/files/{fileId}";
+        return $"{baseUrl}/api/files/{type.ToString().ToLower()}/{fileId}";
     }
     
 }

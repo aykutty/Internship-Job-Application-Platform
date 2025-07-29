@@ -34,6 +34,7 @@ public class JobApplicationService : IJobApplicationService
         {
             throw new UnauthorizedAccessException("reCAPTCHA validation failed");
         }
+        
         try
         {
             var form = JobApplicationMapper.ToFormEntity(dto);
@@ -50,7 +51,7 @@ public class JobApplicationService : IJobApplicationService
             var pdfBytes = _pdfService.GeneratePdf(form);
             
             var pdfFileName = $"Application_{form.Id:D6}.pdf";
-            await _emailService.SendEmailAsync(pdfBytes, pdfFileName);
+            await _emailService.SendEmailAsync(pdfBytes, pdfFileName, ApplicationType.Job);
         }
         catch (Exception ex)
         {
