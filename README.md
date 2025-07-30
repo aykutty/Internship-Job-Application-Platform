@@ -6,7 +6,8 @@ Kullanıcılar başvuru ekranından bilgilerini doldurarak formu iletirler
 
 
 ### Notlar
-- Veri tabanı kullanılması durumunda Postgresql kullanılacaktır
+- Veri tabanı olarak PostgreSQL kullanılmıştır.
+- PDF oluşturmak için QuestPDF kütüphanesi kullanılmıştır.
 
 ## Özellikler
 [x] Staj ve iş başvuru formları
@@ -15,16 +16,40 @@ Kullanıcılar başvuru ekranından bilgilerini doldurarak formu iletirler
 
 [x] Çok adımlı form desteği
 
-[X] Recaptcha Entegrasyonu
+[X] reCAPTCHA Entegrasyonu
 
 ## Gereksinimler
-- Node.js (önerilen: >= 16.x)
-- Angular (önerilen: >= 15.x)
+- .Net 9 SDK
+- Angular (15.x+)
 - PostgreSQL
-- SMTP destekli bir e-posta servisi
-- Recaptcha Site Key
+- SMTP sunucusu (örn:Gmail SMTP)
+- Google reCAPTCHA v2 Site Key & Secret Key
 
 ## Kurulum
+
+### Frontend
+
+### Backend
+1.Projeyi klonlayın:
+
+```bash
+git clone https://github.com/Octapull/internship-job-application-portal.git
+cd internship-job-application-portal/src/api
+```
+
+2.appsettings.example.json dosyasını appsettings.json olarak kopyalayın ve gerekli ayarları yapın.
+
+```bash
+cp appsettings.example.json appsettings.json
+```
+
+3.appsettings.json dosyasındaki alanları kendi ortam bilgilerinize göre düzenleyin (reCAPTCHA anahtarları, PostgreSQL connection string, SMTP ayarları vb.).
+
+4.Veritabanını oluşturun.
+
+```bash
+dotnet ef database update
+```
 
 ## Kullanım
 Uygulamayı başlattıktan sonra, ana ekranda staj veya iş başvuru formunu seçin.
