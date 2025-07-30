@@ -37,7 +37,7 @@ git clone https://github.com/Octapull/internship-job-application-portal.git
 cd internship-job-application-portal/src/api
 ```
 
-2. appsettings.example.json dosyasını appsettings.json olarak kopyalayın ve gerekli ayarları yapın.
+2. appsettings.example.json dosyasını kopyalayarak kendi yapılandırma dosyasınızı oluşturun: 
 
 ```bash
 cp appsettings.example.json appsettings.json
@@ -45,7 +45,7 @@ cp appsettings.example.json appsettings.json
 
 3. appsettings.json dosyasındaki alanları kendi ortam bilgilerinize göre düzenleyin (reCAPTCHA anahtarları, PostgreSQL connection string, SMTP ayarları vb.).
 
-4. Veritabanını oluşturun.
+4. Veritabanını oluşturun:
 
 ```bash
 dotnet ef database update
