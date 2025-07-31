@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Mail;
 using api.Configurations;
+using api.Enums;
 using Microsoft.Extensions.Options;
 
 namespace api.Services.Impl;
@@ -14,13 +15,13 @@ public class MailService : IMailService
         _mailOptions = mailOptions.Value;
     }
 
-    public async Task SendEmailAsync(byte[] pdfBytes, string fileName)
+    public async Task SendEmailAsync(byte[] pdfBytes, string fileName, ApplicationType type)
     {
         using var message = new MailMessage();
         message.From = new MailAddress(_mailOptions.Username);
         message.To.Add(_mailOptions.AdminEmail);
         message.Subject = "New Application";
-        message.Body = "New application received. Summary of the application is attached.";
+        message.Body = $"New {type.ToString().ToLower()} application received. Summary of the application is attached.";
         message.IsBodyHtml = false;
 
         var attachment = new Attachment(new MemoryStream(pdfBytes), fileName, "application/pdf");

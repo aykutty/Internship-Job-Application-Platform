@@ -1,6 +1,5 @@
 using api.Data;
 using api.Models;
-using Microsoft.EntityFrameworkCore;
 
 namespace api.Repository.Impl;
 
@@ -19,8 +18,8 @@ public class ApplicationFormRepository : IApplicationFormRepository
         await _context.SaveChangesAsync();
     }
 
-    public Task GetFileByIdAsync(int fileId)
+    public async Task<T> GetFileByIdAsync<T>(int fileId) where T : class
     {
-        throw new NotImplementedException();
+        return await _context.Set<T>().FindAsync(fileId);
     }
 }

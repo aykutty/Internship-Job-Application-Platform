@@ -4,44 +4,36 @@ namespace api.Services.Impl;
 
 public class FileStorageService : IFileStorageService
 {
-    private readonly string _basePath;
-    private readonly string? _baseRelativePath;
-
+    private readonly string _rootAbsolutePath;
+    private readonly string _baseRelativePath;
     public FileStorageService(IConfiguration configuration, IWebHostEnvironment env)
     {
-        _baseRelativePath = configuration["FileStorage:BasePath"]; 
-        _basePath = Path.Combine(env.ContentRootPath, _baseRelativePath);
+        _baseRelativePath = configuration["FileStorage:BaseRelativePath"]; 
+        _rootAbsolutePath = Path.Combine(env.WebRootPath, _baseRelativePath);
 
-        if (!Directory.Exists(_basePath))
-            Directory.CreateDirectory(_basePath);
+        if (!Directory.Exists(_rootAbsolutePath))
+            Directory.CreateDirectory(_rootAbsolutePath);
     }
     
     public async Task<string> SaveFileAsync(IFormFile file, ApplicationType type)
     {
         var today = DateTime.UtcNow;
-        var year = today.Year.ToString();
-        var month = today.Month.ToString();
-        var day = today.Day.ToString();
+        var datePath = Path.Combine(type.ToString(),
+            today.Year.ToString(),
+            today.Month.ToString(),
+            today.Day.ToString()); 
         
-        var subFolder = type switch
-        {
-            ApplicationType.Job => "Job",
-            ApplicationType.Internship => "Internship"
-        };
-
-        var datePath = Path.Combine(subFolder, year, month, day); 
-        var fullFolderPath = Path.Combine(_basePath, datePath);
-        
-        if (!Directory.Exists(fullFolderPath))
-            Directory.CreateDirectory(fullFolderPath);
+        var targetFolder = Path.Combine(_rootAbsolutePath, datePath);
+        if (!Directory.Exists(targetFolder))
+            Directory.CreateDirectory(targetFolder);
 
         var fileName = $"{Guid.NewGuid()}_{Path.GetFileName(file.FileName)}";
-        var fullFilePath = Path.Combine(fullFolderPath, fileName);
+        var fullFilePath = Path.Combine(targetFolder, fileName);
 
         using var stream = new FileStream(fullFilePath, FileMode.Create);
         await file.CopyToAsync(stream);
         
-        var relativePath = Path.Combine(_baseRelativePath ?? "", datePath, fileName
+        var relativePath = Path.Combine(_baseRelativePath, datePath, fileName
         ).Replace("\\", "/");
 
         return relativePath;
@@ -49,20 +41,13 @@ public class FileStorageService : IFileStorageService
 
     public async Task<List<string>> SaveFilesAsync(List<IFormFile> files, ApplicationType type)
     {
-        var savedPaths = new List<string>();
-
-        if (files.Count == 0)
-            return savedPaths; 
-
+        var paths = new List<string>();
         foreach (var file in files)
         {
-            if (file.Length == 0)
-                continue; 
-
-            var path = await SaveFileAsync(file, type);
-            savedPaths.Add(path);
+            if (file.Length > 0)
+                paths.Add(await SaveFileAsync(file, type));
         }
 
-        return savedPaths;
+        return paths;
     }
 }
